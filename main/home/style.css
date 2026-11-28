@@ -2,6 +2,10 @@
     box-sizing: border-box;
 }
 
+html {
+    overflow-x: hidden;
+}
+
 body {
     margin: 0;
     min-height: 100vh;
@@ -93,13 +97,14 @@ main {
 }
 
 /* bloco posicionado na parte superior da imagem */
-.stat-block--5 { top: 52px; left: 50%; transform: translateX(-50%); }
+.stat-block--5 { top: 46px; left: 50%; transform: translateX(-50%); }
 
 .stat-glitter {
     position: absolute;
     inset: -30px;
     pointer-events: none;
     overflow: visible;
+    perspective: 300px;
 }
 
 .stat-glitter__spark {
@@ -113,10 +118,10 @@ main {
 
 .stat-glitter__cash {
     position: absolute;
-    width: 26px;
-    height: 17px;
+    width: 30px;
+    height: 20px;
     opacity: 0;
-    filter: drop-shadow(0 2px 3px rgb(0 0 0 / 25%));
+    filter: drop-shadow(0 3px 4px rgb(0 0 0 / 35%)) drop-shadow(0 0 6px rgb(95 240 154 / 45%));
 }
 
 .stat-glitter__cash svg {
@@ -145,8 +150,14 @@ main {
         font-size: 16px;
     }
 
+    .hero-subheadline {
+        width: 100%;
+        margin: 0;
+        padding: 12px 16px;
+    }
+
     .stat-block--5 {
-        top: 40px;
+        top: 34px;
         min-width: 46px;
         padding: 6px 10px;
     }
@@ -174,13 +185,33 @@ main {
 }
 
 .hero-headline {
-    margin: -40px 0 0;
+    margin: 110px 0 10px;
+    transform: translateY(-124px);
     color: #e0040d;
     font-size: clamp(32px, 6vw, 64px);
     font-weight: 800;
     line-height: 1.1;
     text-align: center;
     text-transform: uppercase;
+}
+
+.hero-subheadline {
+    display: block;
+    width: 100vw;
+    margin: -40px 0 0 -24px;
+    padding: 14px 24px;
+    background: #e0040d;
+    color: #fff;
+    font-size: clamp(24px, 4vw, 40px);
+    font-weight: 800;
+    text-align: center;
+}
+
+.hero-subheadline__word {
+    display: inline-block;
+    margin: 0 0.18em;
+    color: #fff;
+    will-change: opacity, color, transform;
 }
 
 .hero-headline__zero {
@@ -214,13 +245,17 @@ main {
 .video-section {
     display: flex;
     justify-content: center;
-    padding: 24px 0;
+    width: 100%;
+    margin: 60px 0 0;
+    padding: 32px 0;
+    transform: translateY(-76px);
 }
 
 .hero-cta {
     display: flex;
     justify-content: center;
-    padding: 8px 0 24px;
+    padding: 0 0 24px;
+    transform: translateY(-76px);
 }
 
 .hero-cta-button {
@@ -397,7 +432,7 @@ html::-webkit-scrollbar-thumb:hover {
 }
 
 .navigation a {
-    color: #303030;
+    color: #252525;
     font-size: 17px;
     font-weight: 600;
     text-decoration: none;

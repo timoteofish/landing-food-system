@@ -10,12 +10,21 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 // Stat counters
 
+const CASH_SVG = `
+    <svg viewBox="0 0 40 26" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="24" rx="3" fill="#00b050" stroke="#00692d" stroke-width="1.2"/>
+        <rect x="5" y="5" width="30" height="16" rx="2" fill="none" stroke="#d8ffe7" stroke-width="1" opacity="0.75"/>
+        <circle cx="20" cy="13" r="7.5" fill="#f2fff7" stroke="#00692d" stroke-width="1"/>
+        <text x="20" y="18" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="900" fill="#00692d">$</text>
+        <path d="M5 5 H35" stroke="#ffffff" stroke-width="1.5" opacity="0.35"/>
+    </svg>`;
+
 function releaseGlitter(block) {
     const glitter = block?.querySelector('.stat-glitter');
     if (!glitter || reducedMotion.matches) return;
 
-    const sparkCount = 30;
-    const cashCount = 14;
+    const sparkCount = 26;
+    const cashCount = 18;
     const totalCount = sparkCount + cashCount;
 
     for (let i = 0; i < totalCount; i += 1) {
@@ -23,21 +32,15 @@ function releaseGlitter(block) {
         const particle = document.createElement('span');
         particle.className = isCash ? 'stat-glitter__cash' : 'stat-glitter__spark';
         if (isCash) {
-            particle.innerHTML = `
-                <svg viewBox="0 0 40 26" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <rect x="1" y="1" width="38" height="24" rx="3" fill="#00b050" stroke="#008f3f" stroke-width="1.5"/>
-                    <rect x="5" y="5" width="30" height="16" rx="2" fill="none" stroke="#ccffdd" stroke-width="1" opacity="0.7"/>
-                    <circle cx="20" cy="13" r="7.5" fill="#eafff0" stroke="#008f3f" stroke-width="1"/>
-                    <text x="20" y="18" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="900" fill="#008f3f">$</text>
-                </svg>`;
+            particle.innerHTML = CASH_SVG;
         }
 
-        const startX = 10 + Math.random() * 80;
-        const startY = 10 + Math.random() * 80;
-        const angle = Math.random() * Math.PI * 2;
-        const distance = 40 + Math.random() * 60;
-        const dx = Math.cos(angle) * distance;
-        const dy = Math.sin(angle) * distance;
+        const startX = 20 + Math.random() * 60;
+        const startY = 20 + Math.random() * 60;
+        const spread = (Math.random() - 0.5) * 130;
+        const lift = 30 + Math.random() * 45;
+        const fall = 70 + Math.random() * 80;
+        const spin = (Math.random() - 0.5) * 540;
 
         if (!isCash) {
             const size = 4 + Math.random() * 6;
@@ -47,20 +50,31 @@ function releaseGlitter(block) {
 
         glitter.appendChild(particle);
 
-        const animation = particle.animate(
-            [
+        const keyframes = isCash
+            ? [
+                { left: `${startX}%`, top: `${startY}%`, transform: 'translate(-50%, -50%) scale(0.3) rotateY(90deg)', opacity: 0 },
+                { left: `calc(${startX}% + ${spread * 0.45}px)`, top: `calc(${startY}% - ${lift}px)`, transform: `translate(-50%, -50%) scale(1.15) rotateY(0deg) rotate(${spin * 0.35}deg)`, opacity: 1, offset: 0.3 },
+                { left: `calc(${startX}% + ${spread}px)`, top: `calc(${startY}% + ${fall}px)`, transform: `translate(-50%, -50%) scale(0.8) rotate(${spin}deg)`, opacity: 0 },
+            ]
+            : [
                 { left: `${startX}%`, top: `${startY}%`, transform: 'translate(-50%, -50%) scale(0.4)', opacity: 1 },
-                { left: `calc(${startX}% + ${dx}px)`, top: `calc(${startY}% + ${dy}px)`, transform: `translate(-50%, -50%) scale(${isCash ? 1.4 : 1.2})`, opacity: 0 },
-            ],
-            { duration: 700 + Math.random() * 500, easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)', fill: 'forwards' },
-        );
+                { left: `calc(${startX}% + ${spread * 0.5}px)`, top: `calc(${startY}% - ${lift * 0.7}px)`, transform: 'translate(-50%, -50%) scale(1.35)', opacity: 1, offset: 0.35 },
+                { left: `calc(${startX}% + ${spread}px)`, top: `calc(${startY}% + ${fall}px)`, transform: 'translate(-50%, -50%) scale(0.6)', opacity: 0 },
+            ];
+
+        const animation = particle.animate(keyframes, {
+            duration: 900 + Math.random() * 600,
+            delay: Math.random() * 220,
+            easing: 'cubic-bezier(0.25, 0.6, 0.35, 1)',
+            fill: 'forwards',
+        });
         animation.finished.then(() => particle.remove()).catch(() => particle.remove());
     }
 
     block.classList.remove('is-celebrating');
     void block.offsetWidth;
     block.classList.add('is-celebrating');
-    window.setTimeout(() => block.classList.remove('is-celebrating'), 700);
+    window.setTimeout(() => block.classList.remove('is-celebrating'), 900);
 }
 
 function animateStatNumber(element) {
@@ -99,6 +113,67 @@ if (statNumbers.length) {
     }, { threshold: 0.4 });
     statNumbers.forEach((number) => statsObserver.observe(number));
 }
+
+// Subheadline letter pulse
+
+const subheadlineWords = [...document.querySelectorAll('.hero-subheadline__word')];
+
+function lightSubheadlineWord(word) {
+    return word.animate(
+        [
+            { color: '#e0040d', transform: 'scale(1)', filter: 'brightness(1)', offset: 0 },
+            { color: '#fff', transform: 'scale(1.14)', filter: 'brightness(1.35) drop-shadow(0 0 10px rgb(255 255 255 / 65%))', offset: 0.65 },
+            { color: '#fff', transform: 'scale(1.06)', filter: 'brightness(1.15) drop-shadow(0 0 6px rgb(255 255 255 / 40%))', offset: 1 },
+        ],
+        { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' },
+    );
+}
+
+function shimmerSubheadline() {
+    const frames = [
+        { color: '#fff', filter: 'brightness(1.15) drop-shadow(0 0 6px rgb(255 255 255 / 40%))' },
+        { color: '#fff', filter: 'brightness(1.5) drop-shadow(0 0 16px rgb(255 255 255 / 85%))' },
+        { color: '#fff', filter: 'brightness(1.15) drop-shadow(0 0 6px rgb(255 255 255 / 40%))' },
+        { color: '#fff', filter: 'brightness(1.5) drop-shadow(0 0 16px rgb(255 255 255 / 85%))' },
+        { color: '#fff', filter: 'brightness(1.15) drop-shadow(0 0 6px rgb(255 255 255 / 40%))' },
+        { color: '#e0040d', filter: 'brightness(1)' },
+    ];
+    const timed = frames.map((frame, index) => ({ ...frame, offset: index / (frames.length - 1) }));
+    return subheadlineWords.map((word) =>
+        word.animate(timed, { duration: 760, easing: 'ease-in-out', fill: 'forwards' }),
+    );
+}
+
+async function runSubheadlinePulse() {
+    if (reducedMotion.matches || !subheadlineWords.length) return;
+
+    const lightAnimations = [];
+    for (const word of subheadlineWords) {
+        if (reducedMotion.matches) return;
+        const animation = lightSubheadlineWord(word);
+        lightAnimations.push(animation);
+        try {
+            await animation.finished;
+        } catch {
+            return;
+        }
+    }
+
+    const shimmerAnimations = shimmerSubheadline();
+    try {
+        await Promise.all(shimmerAnimations.map((animation) => animation.finished));
+    } catch {
+        return;
+    }
+    shimmerAnimations.forEach((animation) => animation.cancel());
+    lightAnimations.forEach((animation) => animation.cancel());
+
+    if (!reducedMotion.matches) {
+        window.setTimeout(runSubheadlinePulse, 2200);
+    }
+}
+
+runSubheadlinePulse();
 
 // Header
 
