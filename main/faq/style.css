@@ -563,3 +563,152 @@ html::-webkit-scrollbar-thumb:hover {
 .contact-panel [hidden] {
     display: none !important;
 }
+
+.faq-list {
+    max-width: 800px;
+    margin: 0 auto;
+    display: grid;
+    gap: 12px;
+}
+
+.faq-item {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgb(0 0 0 / 6%);
+    overflow: hidden;
+}
+
+.faq-item[open] {
+    border-color: #f0c2c7;
+}
+
+.faq-question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+    color: #252525;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+}
+
+.faq-question::-webkit-details-marker {
+    display: none;
+}
+
+.faq-question::marker {
+    content: "";
+}
+
+.faq-arrow {
+    flex: 0 0 auto;
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid #c90018;
+    border-bottom: 2px solid #c90018;
+    transform: rotate(45deg);
+    transition: transform 180ms ease;
+}
+
+.faq-item[open] .faq-arrow {
+    transform: rotate(-135deg);
+}
+
+.faq-answer {
+    padding: 0 20px 16px;
+    color: #555;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.faq-answer p {
+    margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .faq-arrow {
+        transition: none;
+    }
+}
+
+.faq-header {
+    max-width: 800px;
+    margin: 0 auto 24px;
+    text-align: center;
+}
+
+.faq-kicker {
+    margin: 0 0 8px;
+    color: #c90018;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.faq-header h1 {
+    margin: 0;
+    color: #252525;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.faq-header h1 strong {
+    color: #c90018;
+}
+
+
+/* Responsive layout */
+@media (max-width: 720px) {
+    main {
+        padding: 16px;
+    }
+
+    .header {
+        padding: 8px 12px;
+        gap: 12px;
+    }
+
+    .brand img {
+        width: 52px;
+        height: 52px;
+    }
+
+    .brand-name {
+        font-size: 18px;
+    }
+
+    .header-menu.is-open {
+        width: calc(100vw - 24px);
+        max-height: calc(100vh - 90px);
+        overflow-y: auto;
+    }
+
+    .contact-panel,
+    .legal-panel {
+        width: calc(100vw - 24px);
+        max-height: calc(100vh - 24px);
+        overflow-y: auto;
+        padding: 18px;
+    }
+
+    .contact-panel__header {
+        margin: -18px -18px 16px;
+        padding: 14px 18px;
+    }
+
+    .contact-panel__header h2 {
+        font-size: 19px;
+    }
+
+    .contact-number-group {
+        grid-template-columns: 1fr;
+    }
+
+.faq-list {
+        grid-template-columns: 1fr;
+    }
+}
